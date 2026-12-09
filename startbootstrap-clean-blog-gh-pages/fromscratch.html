@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/fromscratch.css">
+</head>
+<body>
+    <h1>BYU Basketball</h1>
+    <p><a href="index.html">Back to Home</a></p>
+    <p><a href="webapp.html">Back to Webapp</a></p>
+    <p><a href="#team-video">Jump to Video</a></p>
+    <img class="team-photo" src="assets/img/byu-team.jpg" width="1200" height="541" alt="BYU men's basketball team posing at center court">
+    <div class="starting-five">
+        <h2>Starting 5</h2>
+        <ul>
+            <li>#1 Robert Wright III</li>
+            <li>#5 Collin Chandler</li>
+            <li>#3 Bruce Branch III</li>
+            <li>#9 Tyler Betsey</li>
+            <li>#0 Jaxon Kohler</li>
+        </ul>
+    </div>
+    <div class="scoring-leaders">
+        <h2>Scoring Leaders</h2>
+        <ol>
+            <li>
+                Robert Wright III
+                <ul>
+                    <li>22.6 PPG</li>
+                </ul>
+            </li>
+            <li>
+                Collin Chandler
+                <ul>
+                    <li>19.9 PPG</li>
+                </ul>
+            </li>
+            <li>
+                Bruce Branch III
+                <ul>
+                    <li>13.4 PPG</li>
+                </ul>
+            </li>
+            <li>
+                Jaxon Kohler
+                <ul>
+                    <li>12.8 PPG</li>
+                </ul>
+            </li>
+            <li>
+                Tyler Betsey
+                <ul>
+                    <li>11.1 PPG</li>
+                </ul>
+            </li>
+        </ol>
+    </div>
+    <div class="video-section">
+        <iframe
+            id="team-video"
+            class="team-video"
+            src="https://www.youtube-nocookie.com/embed/vJ0YfUGIBdE"
+            title="YouTube video"
+            loading="lazy"
+            allow="encrypted-media; picture-in-picture; fullscreen">
+        </iframe>
+        <p><a href="https://www.youtube.com/watch?v=vJ0YfUGIBdE">Watch on YouTube</a></p>
+    </div>
+    <div class='tableauPlaceholder' id='viz1796833652716' style='position: relative'><noscript><a href='#'><img alt='Dashboard 2 ' src='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;Su&#47;SuperstoreSalesandOrdersDashboard-TheBarChartWay&#47;Dashboard2&#47;1_rss.png' style='border: none' /></a></noscript><object class='tableauViz'  style='display:none;'><param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' /> <param name='embed_code_version' value='3' /> <param name='site_root' value='' /><param name='name' value='SuperstoreSalesandOrdersDashboard-TheBarChartWay&#47;Dashboard2' /><param name='tabs' value='no' /><param name='toolbar' value='yes' /><param name='static_image' value='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;Su&#47;SuperstoreSalesandOrdersDashboard-TheBarChartWay&#47;Dashboard2&#47;1.png' /> <param name='animate_transition' value='yes' /><param name='display_static_image' value='yes' /><param name='display_spinner' value='yes' /><param name='display_overlay' value='yes' /><param name='display_count' value='yes' /><param name='language' value='en-US' /><param name='filter' value='utm_source=chatgpt.com' /></object></div>
+    <script>
+        const tableauContainer = document.getElementById('viz1796833652716');
+        const tableauViz = tableauContainer.querySelector('object');
+        tableauViz.style.width = '100%';
+        tableauViz.style.maxWidth = '1148px';
+        tableauViz.style.height = '762px';
+
+        const tableauScript = document.createElement('script');
+        tableauScript.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+        tableauContainer.insertBefore(tableauScript, tableauViz);
+    </script>
+</body>
+</html>

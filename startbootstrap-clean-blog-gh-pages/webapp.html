@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Number Guessing Game</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 1.25rem;
+            background: #edf1f6;
+            color: #17243b;
+            font: 1rem/1.5 system-ui, sans-serif;
+        }
+        main {
+            width: min(100%, 29rem);
+            padding: clamp(1.5rem, 5vw, 2.5rem);
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 1rem 3rem #17243b1a;
+        }
+        h1 { margin: 0; line-height: 1.15; }
+        label { display: block; margin-bottom: .4rem; font-weight: 600; }
+        .controls { display: flex; gap: .65rem; }
+        input, button {
+            padding: .65rem .8rem;
+            border: 1px solid #65758b;
+            border-radius: .5rem;
+            font: inherit;
+        }
+        input { flex: 1; min-width: 0; }
+        button {
+            background: #234d91;
+            color: white;
+            border-color: #234d91;
+            cursor: pointer;
+        }
+        button:disabled { opacity: .6; cursor: default; }
+        #feedback { min-height: 3em; margin-bottom: 0; }
+        #restart { margin-top: .75rem; }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Number Guessing Game</h1>
+        <p>Pick a whole number from 1 to 50. You have five tries to guess the secret number.</p>
+
+        <form id="game" novalidate>
+            <label for="guess">Your guess</label>
+            <div class="controls">
+                <input id="guess" type="number" min="1" max="50" step="1" required>
+                <button id="submit-guess" type="submit">Guess</button>
+            </div>
+        </form>
+
+        <p id="tries">Tries left: 5</p>
+        <p id="feedback" role="status"></p>
+        <button id="restart" type="button" hidden>Play again</button>
+    </main>
+
+    <script>
+        const maxTries = 5;
+        const form = document.querySelector('#game');
+        const guessInput = document.querySelector('#guess');
+        const maxGuess = Number(guessInput.max);
+        const submitButton = document.querySelector('#submit-guess');
+        const triesDisplay = document.querySelector('#tries');
+        const feedback = document.querySelector('#feedback');
+        const restart = document.querySelector('#restart');
+
+        let secretNumber;
+        let triesLeft;
+
+        function startGame() {
+            secretNumber = Math.floor(Math.random() * maxGuess) + 1;
+            triesLeft = maxTries;
+            triesDisplay.textContent = `Tries left: ${triesLeft}`;
+            feedback.textContent = '';
+            guessInput.value = '';
+            guessInput.disabled = false;
+            guessInput.removeAttribute('aria-invalid');
+            submitButton.disabled = false;
+            restart.hidden = true;
+        }
+
+        function endGame(message) {
+            feedback.textContent = message;
+            guessInput.disabled = true;
+            submitButton.disabled = true;
+            restart.hidden = false;
+            restart.focus();
+        }
+
+        form.addEventListener('submit', (event) => {
+            event.preventDefault();
+            if (submitButton.disabled) return;
+
+            const guess = guessInput.valueAsNumber;
+            if (!Number.isInteger(guess) || guess < 1 || guess > maxGuess) {
+                feedback.textContent = `Enter a whole number from 1 to ${maxGuess}.`;
+                guessInput.setAttribute('aria-invalid', 'true');
+                guessInput.focus();
+                return;
+            }
+
+            guessInput.removeAttribute('aria-invalid');
+            triesLeft -= 1;
+            triesDisplay.textContent = `Tries left: ${triesLeft}`;
+
+            const distance = Math.abs(guess - secretNumber);
+            if (distance === 0) {
+                endGame(`You win! The secret number was ${secretNumber}.`);
+                return;
+            }
+
+            let hint = 'Not close. More than 10 away.';
+            if (distance <= 2) {
+                hint = 'Almost there! Within 2.';
+            } else if (distance <= 5) {
+                hint = 'Even closer! Within 5.';
+            } else if (distance <= 10) {
+                hint = 'Close! Within 10.';
+            }
+            if (triesLeft === 0) {
+                endGame(`${hint} You lose. The secret number was ${secretNumber}.`);
+                return;
+            }
+
+            feedback.textContent = hint;
+            guessInput.select();
+            guessInput.focus();
+        });
+
+        restart.addEventListener('click', () => {
+            startGame();
+            guessInput.focus();
+        });
+        startGame();
+    </script>
+</body>
+</html>
